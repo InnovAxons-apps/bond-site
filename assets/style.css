@@ -1,0 +1,92 @@
+/* Bond public pages. Plain CSS, no build step. Logical properties (margin-inline, padding-inline…)
+   make the same file work for English (ltr) and Arabic (rtl). */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #818cf8;
+    --accent-soft: #1e1b4b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+}
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--border);
+}
+
+.brand { font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+
+nav.lang a { color: var(--accent); }
+
+h1 { font-size: 1.75rem; line-height: 1.3; margin: 0 0 0.25rem; }
+h2 { font-size: 1.2rem; margin: 2rem 0 0.5rem; }
+h3 { font-size: 1rem; margin: 1.25rem 0 0.25rem; }
+
+p, li { color: var(--text); }
+.meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.5rem; }
+
+a { color: var(--accent); }
+
+ul, ol { padding-inline-start: 1.4rem; }
+li { margin-block: 0.25rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-block: 1rem;
+}
+
+.note { background: var(--accent-soft); border-color: transparent; }
+
+.links { list-style: none; padding: 0; display: grid; gap: 0.75rem; }
+.links a {
+  display: block;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th, td { text-align: start; vertical-align: top; padding: 0.5rem; border-block-end: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+
+/* Long tables scroll inside themselves on phones instead of widening the page. */
+.table-scroll { overflow-x: auto; }
+
+footer.site { margin-block-start: 3rem; color: var(--muted); font-size: 0.85rem; }
